@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Number Guess</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="hero">
+
+    <div class="top-bar">
+        <img src="../assets/logo.png" alt="Institution Logo" class="logo">
+        <span class="inst-name"></span>
+    </div>
+
+    <h1>Number Guess Game</h1>
+    <p>Mini Web Arcade</p>
+
+</header>
+
+<section class="arcade">
+<div class="card">
+
+<p>Guess a number between 1 and 10</p>
+
+<input type="number" id="guess">
+<br><br>
+<button onclick="check()">Check</button>
+
+<p id="msg"></p>
+
+</div>
+</section>
+
+<script>
+let secret=Math.floor(Math.random()*10)+1;
+
+function check(){
+    let g=document.getElementById("guess").value;
+    let msg=document.getElementById("msg");
+
+    if(g==secret){
+        msg.textContent="Correct!";
+    }else if(g>secret){
+        msg.textContent="Too high";
+    }else{
+        msg.textContent="Too low";
+    }
+}
+</script>
+
+</body>
+</html>
